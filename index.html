@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 10 Chemistry Study Guide, Explained</title>
+<style>
+:root{--bg:#F7F4EC;--ink:#22303C;--mut:#6B7885;--card:#fff;--line:#E2DCCD;--acc:#D97757;--teal:#0E8A8A}
+@media(prefers-color-scheme:dark){:root{--bg:#171C22;--ink:#EEF1F4;--mut:#9AA6B2;--card:#222A33;--line:#35404C}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Avenir Next",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 60px}
+.tag{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:99px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:14px 0 8px;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+p.lead{color:var(--mut);margin:0 0 22px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block}
+h2{font-size:20px;margin:30px 0 12px}
+.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer}
+.ch button:hover,.ch button.on{border-color:var(--acc)}
+.ch button.on{box-shadow:inset 4px 0 0 var(--acc)}
+.ch time{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:700;min-width:46px}
+small{display:block;color:var(--mut);margin-top:34px;font-size:13px;line-height:1.6}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+<span class="tag">GRADE 10 CHEMISTRY · STUDY GUIDE</span>
+<h1>The whole study guide, <span>explained simply</span></h1>
+<p class="lead">19 minutes. Redox and oxidation numbers, half-reactions, voltaic cells, batteries, corrosion, and how to write top-mark answers. Tap a part below to jump to it.</p>
+<video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="chemistry.mp4"></video>
+<h2>Jump to a part</h2>
+<div class="ch" id="ch"></div>
+<small>
+Music: "Wallpaper" by Kevin MacLeod (incompetech.com), CC BY 4.0.<br>
+Cell diagram: "Daniell cell with KNO3 salt bridge" by Dubito, ergo quaero, CC0. Lab photo: "Daniell cell demonstration" by Taweetham, CC BY-SA 4.0.<br>
+Rust photo: "Very rusty chain in rain 4" by W.carter, CC0. Anode photo: "Sacrificial anode" by Zwergelstern, CC BY-SA 3.0. All via Wikimedia Commons.<br>
+A student-made revision video. Not an official school or Anthropic production.
+</small>
+</main>
+<script>
+const parts=[[0,'Intro'],[29,'1. Oxidation and reduction (OIL RIG)'],[103,'2. Oxidizing and reducing agents'],[148,'3. Oxidation number rules'],[197,'3. Working out oxidation numbers'],[260,'4. Half-reactions'],[344,'5. Displacement and spectator ions'],[435,'6. Voltaic cells (AN OX, RED CAT)'],[512,'7. Standard cell potential'],[618,'8. Battery types and efficiency'],[692,'9. Choosing a battery (DOK 3)'],[778,'10. Corrosion and protecting steel'],[863,'11. Metals in contact with iron (DOK 4)'],[996,'12. Writing top-mark answers'],[1053,'Recap']];
+const v=document.getElementById('v'),ch=document.getElementById('ch');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+parts.forEach(([t,n])=>{const b=document.createElement('button');b.innerHTML='<time>'+fmt(t)+'</time><span>'+n+'</span>';b.onclick=()=>{v.currentTime=t;v.play();v.scrollIntoView({behavior:'smooth',block:'start'});};ch.appendChild(b);});
+v.addEventListener('timeupdate',()=>{let k=0;parts.forEach((p,i)=>{if(v.currentTime>=p[0])k=i;});[...ch.children].forEach((b,i)=>b.classList.toggle('on',i===k));});
+</script>
+</body>
+</html>
