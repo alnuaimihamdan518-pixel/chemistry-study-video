@@ -29,7 +29,7 @@ a{color:var(--teal)}
 <main>
 <span class="tag">GRADE 10 CHEMISTRY · STUDY GUIDE</span>
 <h1>The whole study guide, <span>explained simply</span></h1>
-<p class="lead">19 minutes. Redox and oxidation numbers, half-reactions, voltaic cells, batteries, corrosion, and how to write top-mark answers. Tap a part below to jump to it.</p>
+<p class="lead">29 minutes, now covering the final exam revision booklet too. Redox and oxidation numbers, balancing and ionic equations, voltaic cells and cell notation, batteries and fuel cells, corrosion, investigation skills, and how to write top-mark answers. Tap a part below to jump to it.</p>
 <video id="v" controls playsinline preload="metadata" poster="poster.jpg" src="chemistry.mp4"></video>
 <h2>Jump to a part</h2>
 <div class="ch" id="ch"></div>
@@ -41,7 +41,7 @@ A student-made revision video. Not an official school or Anthropic production.
 </small>
 </main>
 <script>
-const parts=[[0,'Intro'],[29,'1. Oxidation and reduction (OIL RIG)'],[103,'2. Oxidizing and reducing agents'],[148,'3. Oxidation number rules'],[197,'3. Working out oxidation numbers'],[260,'4. Half-reactions'],[344,'5. Displacement and spectator ions'],[435,'6. Voltaic cells (AN OX, RED CAT)'],[512,'7. Standard cell potential'],[618,'8. Battery types and efficiency'],[692,'9. Choosing a battery (DOK 3)'],[778,'10. Corrosion and protecting steel'],[863,'11. Metals in contact with iron (DOK 4)'],[996,'12. Writing top-mark answers'],[1053,'Recap']];
+const parts=[[0,'Intro'],[30,'1. Oxidation and reduction (OIL RIG)'],[103,'2. Oxidizing and reducing agents'],[148,'3. Oxidation number rules'],[197,'3. Working out oxidation numbers'],[260,'3. More practice: peroxide, electronegativity, CO to CO₂'],[335,'4. Half-reactions'],[419,'4. Balancing electrons (LCM)'],[464,'5. Displacement and spectator ions'],[555,'5. Complete and net ionic equations'],[596,'6. Voltaic cells (AN OX, RED CAT)'],[674,'6. Salt bridge ions, electrode mass, cell notation'],[750,'7. Standard cell potential'],[859,'7. Negative E°cell, doubling, cells in series'],[936,'8. Battery types and efficiency'],[1006,'8. Inside batteries: dry cell, alkaline, lead–acid'],[1073,'9. Choosing a battery (DOK 3)'],[1161,'9. Hydrogen fuel cells'],[1231,'10. Corrosion and protecting steel'],[1318,'10. Rusting half-reactions and salt water'],[1367,'11. Metals in contact with iron (DOK 4)'],[1491,'11. Investigation skills: means, graphs, fair tests'],[1591,'12. Writing top-mark answers'],[1655,'Recap']];
 const v=document.getElementById('v'),ch=document.getElementById('ch');
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 parts.forEach(([t,n])=>{const b=document.createElement('button');b.innerHTML='<time>'+fmt(t)+'</time><span>'+n+'</span>';b.onclick=()=>{v.currentTime=t;v.play();v.scrollIntoView({behavior:'smooth',block:'start'});};ch.appendChild(b);});
